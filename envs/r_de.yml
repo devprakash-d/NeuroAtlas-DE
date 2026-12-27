@@ -1,0 +1,19 @@
+name: neuroatlas_r
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - r-base=4.3
+  - bioconductor-deseq2
+  - bioconductor-edger
+  - bioconductor-apeglm
+  - bioconductor-fgsea
+  - bioconductor-complexheatmap
+  - bioconductor-enhancedvolcano
+  - r-msigdbr
+  - r-tidyverse
+  - r-optparse
+  - r-ggrepel
+  - r-pheatmap
+  - r-jsonlite
