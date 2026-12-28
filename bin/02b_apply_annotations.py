@@ -95,7 +95,7 @@ def main():
     present_vasc = {k: [g for g in v if g in vasc.var_names] for k, v in VASC_MARKERS.items()}
     sc.pl.dotplot(
         vasc, var_names=present_vasc, groupby="vasc_subcluster",
-        standard_scale="var", show=False,
+        standard_scale="var", var_group_rotation=0, show=False,
         title="Vascular Compartment Deconvolution (Endothelial vs. Pericyte vs. SMC vs. Fibroblast)"
     )
     plt.savefig(os.path.join(args.out_dir, "dotplot_vascular_deconvolution.png"), dpi=200, bbox_inches="tight")
