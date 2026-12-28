@@ -36,7 +36,7 @@ Harmony integration across `donor_id` converged in 7 iterations and resolved all
 
 Sub-clustering the **70.3% AD-enriched vascular compartment (Cluster 16; 1,648 nuclei)** resolved distinct **Endothelial** (`CLDN5`, `FLT1`, `PECAM1`, `VWF` — sub-cluster 6 at **92.3% AD**), **Pericyte/Mural SMC** (`PDGFRB`, `RGS5`, `ACTA2`), and **Perivascular Fibroblast** (`DCN`, `LUM`, `COL1A1`, `COL1A2`) populations.
 
-<img src="results/atlas/dotplot_vascular_deconvolution.png?v=2" alt="Vascular Deconvolution Dot-Plot" width="100%">
+<img src="results/atlas/dotplot_vascular_deconvolution_v2.png" alt="Vascular Deconvolution Dot-Plot" width="100%">
 
 ### 2. Pseudoreplication Audit & Cross-Method Concordance (`DESeq2` vs. `edgeR`)
 Treating individual nuclei as independent replicates in naive cell-level Wilcoxon testing inflated false-positive calls by 10x–100x (e.g., **7,642 DEGs in `ExN`** and **3,968 in `Oli`**). Aggregating raw integer counts per donor and modeling in R with **DESeq2 (`apeglm`)** and **edgeR QLF** achieved **Pearson r = 0.955–0.990** across all 7 lineages and isolated high-confidence hits including microglial **`PTPRG`** (`+3.00 log2FC`, `padj = 9.46e-07`, consensus across both models), astrocytic **`CREB5`** (`+0.85 log2FC`, `padj = 0.0094`) and **`TM7SF2`**, and vascular **`GPCPD1`**.
