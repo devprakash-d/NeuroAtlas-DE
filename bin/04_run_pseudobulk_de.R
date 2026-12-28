@@ -45,6 +45,10 @@ for (ct in cell_types) {
   min_d <- min(opt$`min-donors`, min(table(meta_df$condition)))
   keep <- rowSums(counts_mat >= opt$`min-count`) >= min_d
   counts_filt <- counts_mat[keep, , drop = FALSE]
+  if (length(unique(meta_df$condition)) < 2 || min(table(meta_df$condition)) < 2 || nrow(counts_filt) < 30) {
+    cat(sprintf("  Skipping %s (insufficient donors or genes for GLM)\n", ct))
+    next
+  }
   cat(sprintf("  Genes retained after filtering (>= %d counts in >= %d donors): %d\n",
               opt$`min-count`, min_d, nrow(counts_filt)))
 

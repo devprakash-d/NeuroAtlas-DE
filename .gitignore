@@ -25,3 +25,5 @@ __pycache__/
 .Rproj.user/
 .DS_Store
 !test_data/mini_ad_test.h5ad
+results_test/
+results_nf/
