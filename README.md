@@ -1,9 +1,11 @@
 # NeuroAtlas-DE
 
-[https://github.com/devprakash-d/NeuroAtlas-DE/actions/workflows/ci.yml/badge.svg]
-[https://img.shields.io/badge/Nextflow-DSL2-23aa62]
-[https://img.shields.io/badge/Python-scverse%20%7C%20Scanpy-3776AB]
-[https://img.shields.io/badge/R-DESeq2%20%7C%20edgeR%20%7C%20fgsea-276DC3]
+<p>
+  <img src="https://github.com/devprakash-d/NeuroAtlas-DE/actions/workflows/ci.yml/badge.svg" alt="NeuroAtlas-DE CI">
+  <img src="https://img.shields.io/badge/Nextflow-DSL2-23aa62" alt="Nextflow DSL2">
+  <img src="https://img.shields.io/badge/Python-scverse%20%7C%20Scanpy-3776AB" alt="Python scverse">
+  <img src="https://img.shields.io/badge/R-DESeq2%20%7C%20edgeR%20%7C%20fgsea-276DC3" alt="R Bioconductor">
+</p>
 
 **Reproducible Python/R Hybrid Single-Nucleus RNA-Seq Atlas, Donor-Level Pseudobulk Differential Expression & Pathway Interpretation Pipeline in Human Alzheimer's Prefrontal Cortex (`GSE157827`).**
 
@@ -30,16 +32,16 @@ flowchart LR
 ### 1. Seven-Lineage Prefrontal Cortex Atlas & Vascular Deconvolution
 Harmony integration across `donor_id` converged in 7 iterations and resolved all 7 major human brain lineages (`ExN`, `InN`, `Oli`, `Ast`, `OPC`, `Mic`, `Vasc`) with clean AD/NC mixing.
 
-[results/atlas/umap_annotated_atlas.png]
+<img src="results/atlas/umap_annotated_atlas.png" alt="Annotated Prefrontal Cortex Atlas" width="100%">
 
 Sub-clustering the **70.3% AD-enriched vascular compartment (Cluster 16; 1,648 nuclei)** resolved distinct **Endothelial** (`CLDN5`, `FLT1`, `PECAM1`, `VWF` — sub-cluster 6 at **92.3% AD**), **Pericyte/Mural SMC** (`PDGFRB`, `RGS5`, `ACTA2`), and **Perivascular Fibroblast** (`DCN`, `LUM`, `COL1A1`, `COL1A2`) populations.
 
-[results/atlas/dotplot_vascular_deconvolution.png]
+<img src="results/atlas/dotplot_vascular_deconvolution.png" alt="Vascular Deconvolution Dot-Plot" width="100%">
 
 ### 2. Pseudoreplication Audit & Cross-Method Concordance (`DESeq2` vs. `edgeR`)
 Treating individual nuclei as independent replicates in naive cell-level Wilcoxon testing inflated false-positive calls by 10x–100x (e.g., **7,642 DEGs in `ExN`** and **3,968 in `Oli`**). Aggregating raw integer counts per donor and modeling in R with **DESeq2 (`apeglm`)** and **edgeR QLF** achieved **Pearson r = 0.955–0.990** across all 7 lineages and isolated high-confidence hits including microglial **`PTPRG`** (`+3.00 log2FC`, `padj = 9.46e-07`, consensus across both models), astrocytic **`CREB5`** (`+0.85 log2FC`, `padj = 0.0094`) and **`TM7SF2`**, and vascular **`GPCPD1`**.
 
-[results/de/pseudoreplication_audit.png]
+<img src="results/de/pseudoreplication_audit.png" alt="Pseudoreplication Audit" width="100%">
 
 ### 3. Cross-Lineage Pathway Shifts (MSigDB Hallmark & Reactome `fgsea`)
 Cutoff-free GSEA on full `DESeq2` Wald-ranked gene lists recovered coordinated disease programs across all 7 lineages:
@@ -48,12 +50,12 @@ Cutoff-free GSEA on full `DESeq2` Wald-ranked gene lists recovered coordinated d
 - **Astrocyte Metabolic Shutdown (`Ast`):** Significant suppression of `CHOLESTEROL_HOMEOSTASIS`, `FATTY_ACID_METABOLISM`, `PEROXISOME`, and `MTORC1_SIGNALING`.
 - **Neuronal Stress (`ExN`):** Significant upregulation of `APOPTOSIS`, `P53_PATHWAY`, and `INTERFERON` signaling alongside mitochondrial decline.
 
-[results/interpretation/heatmap_hallmark_nes_cross_lineage.png]
+<img src="results/interpretation/heatmap_hallmark_nes_cross_lineage.png" alt="Cross-Lineage Hallmark NES Heatmap" width="100%">
 
 ## Quick Start (Nextflow DSL2)
 
 ```bash
-git clone [https://github.com/devprakash-d/NeuroAtlas-DE.git](https://github.com/devprakash-d/NeuroAtlas-DE.git)
+git clone https://github.com/devprakash-d/NeuroAtlas-DE.git
 cd NeuroAtlas-DE
 
 # Run end-to-end hybrid Python -> R test profile (1,200-nucleus fixture, ~1 min)
