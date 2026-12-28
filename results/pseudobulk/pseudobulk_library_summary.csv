@@ -1,0 +1,8 @@
+cell_type,donors_retained,AD_donors,NC_donors,genes_nonzero,median_nuclei_per_donor
+ExN,20,11,9,28009,2025
+InN,20,11,9,27508,933
+Oli,20,11,9,27195,1501
+Ast,20,11,9,26840,762
+OPC,20,11,9,26590,554
+Mic,20,11,9,24691,314
+Vasc,18,10,8,23138,60
