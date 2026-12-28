@@ -1,0 +1,1 @@
+"gene","baseMean","log2FC_mle","log2FC_shrunk","lfcSE","wald_stat","pvalue","padj","edger_logFC","edger_logCPM","edger_PValue","edger_FDR","sig_deseq2","sig_edger","consensus"
