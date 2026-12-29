@@ -52,6 +52,40 @@ Cutoff-free GSEA on full `DESeq2` Wald-ranked gene lists recovered coordinated d
 
 <img src="results/interpretation/heatmap_hallmark_nes_cross_lineage.png" alt="Cross-Lineage Hallmark NES Heatmap" width="100%">
 
+## Repository Structure
+
+```text
+NeuroAtlas-DE/
+├── .github/workflows/
+│   └── ci.yml                      # GitHub Actions CI (Nextflow lint + Python/R test run)
+├── bin/
+│   ├── 01_qc_preprocess.py         # Per-sample 5-MAD QC, 5% MT cap, Scrublet doublets
+│   ├── 02_integrate_annotate.py    # Batch-aware HVGs, Harmony integration, Leiden clustering
+│   ├── 02b_apply_annotations.py    # 7-lineage annotation + Cluster 16 vascular deconvolution
+│   ├── 03_pseudobulk_prep.py       # Donor-level raw count aggregation + naive Wilcoxon audit
+│   ├── 04_run_pseudobulk_de.R      # DESeq2 (apeglm) + edgeR QLF concordance & volcano plots
+│   └── 05_pathway_enrichment.R     # Cutoff-free fgseaMultilevel (MSigDB Hallmark & Reactome)
+├── envs/
+│   ├── python_scverse.yml          # Conda env: Scanpy, Harmony, Scrublet
+│   └── r_de.yml                    # Conda env: DESeq2, edgeR, fgsea, ComplexHeatmap
+├── modules/
+│   ├── pseudobulk.nf               # Nextflow DSL2 process: PSEUDOBULK_PREP
+│   ├── pseudobulk_de.nf            # Nextflow DSL2 process: PSEUDOBULK_DE
+│   └── pathway_gsea.nf             # Nextflow DSL2 process: PATHWAY_GSEA
+├── results/
+│   ├── qc/                         # Per-sample QC metrics & donor retention plots
+│   ├── atlas/                      # Annotated PFC UMAP & vascular deconvolution dotplot
+│   ├── pseudobulk/                 # Donor-level count matrices & naive Wilcoxon baseline
+│   ├── de/                         # DESeq2/edgeR summaries, pseudoreplication audit, volcanos
+│   └── interpretation/             # Hallmark/Reactome GSEA tables & cross-lineage NES heatmap
+├── test_data/
+│   └── mini_ad_test.h5ad           # Compact CI fixture (1,200 nuclei x 2,000 genes)
+├── main.nf                         # Nextflow DSL2 entrypoint
+├── nextflow.config                 # Execution profiles (test, local, conda)
+├── LICENSE                         # MIT License
+└── README.md
+```
+
 ## Quick Start (Nextflow DSL2)
 
 ```bash
